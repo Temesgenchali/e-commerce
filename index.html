@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaStore — Modern E-Commerce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">Nova<span>Store</span></a>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+      </div>
+
+      <button class="cart-btn" id="openCartBtn" aria-label="Open Cart">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container">
+      <h1>Upgrade Your Everyday Tech & Gear</h1>
+      <p>Curated essentials built for performance, comfort, and style.</p>
+      <a href="#productsSection" class="btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Main Storefront -->
+  <main class="container" id="productsSection">
+    <div class="toolbar">
+      <h2>Featured Products</h2>
+      <div class="categories" id="categoryFilters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="electronics">Electronics</button>
+        <button class="filter-btn" data-category="accessories">Accessories</button>
+        <button class="filter-btn" data-category="lifestyle">Lifestyle</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Product Grid -->
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="closeCartBtn">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items injected via JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <button class="close-btn modal-close" id="closeModalBtn">&times;</button>
+      <h3>Complete Your Order</h3>
+      <form id="checkoutForm">
+        <label>
+          Full Name
+          <input type="text" id="customerName" required placeholder="Jane Doe" />
+        </label>
+        <label>
+          Email Address
+          <input type="email" id="customerEmail" required placeholder="jane@example.com" />
+        </label>
+        <label>
+          Shipping Address
+          <textarea id="customerAddress" required rows="3" placeholder="123 Main St, City, Country"></textarea>
+        </label>
+        <div class="modal-summary">
+          Order Total: <strong id="modalTotal">$0.00</strong>
+        </div>
+        <button type="submit" class="btn-primary full-width">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Item added to cart!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
